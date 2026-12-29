@@ -440,3 +440,9 @@
 .visitor-counter a:hover {
     color: #ffffff;
 }
+#visitor-counter {
+    display: inline-block;
+    color: #64a19d;
+    font-weight: 700;
+    margin-left: 5px;
+}
