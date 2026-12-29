@@ -419,25 +419,22 @@
 }
 
 .visitor-counter {
-    margin-bottom: 10px;
-    font-size: 12px;
-    letter-spacing: 0.3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
     color: #777;
-    opacity: 0.85;
+    font-size: 11px;
+    letter-spacing: 0.5px;
 }
 
 .visitor-counter i {
-    color: #64a19d;
     font-size: 11px;
-    margin-right: 5px;
+    color: #777;
 }
 
-#visitor-counter {
-    color: #64a19d;
+.visitor-counter strong {
+    color: #aaa;
     font-weight: 600;
-    margin-left: 3px;
-}
-
-.visitor-counter:hover {
-    opacity: 1;
 }

@@ -1068,8 +1068,8 @@ Dziś może stać się fundamentem kolejnej udanej inwestycji.
     <div class="container px-4 px-lg-5">
 <div class="visitor-counter">
     <i class="fas fa-eye"></i>
-    <span>Łączna liczba odwiedzin:</span>
-    <span id="visitor-counter">Ładowanie...</span>
+    <span>Odwiedzin:</span>
+    <strong id="visitor-count">...</strong>
 </div>
 
         <div>
@@ -1247,24 +1247,18 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-  <script>
-(function () {
-    const timer = setInterval(function () {
-
-        if (window.goatcounter && window.goatcounter.visit_count) {
-            clearInterval(timer);
-
-            document.getElementById("visitor-counter").textContent = "";
-
-            window.goatcounter.visit_count({
-                append: "#visitor-counter",
-                path: "TOTAL",
-                no_branding: true
-            });
-        }
-
-    }, 100);
-})();
+<script>
+fetch("https://dawidjasiak95.goatcounter.com/counter/TOTAL.json")
+    .then(response => {
+        if (!response.ok) throw new Error("Błąd licznika");
+        return response.json();
+    })
+    .then(data => {
+        document.getElementById("visitor-count").textContent = data.count;
+    })
+    .catch(() => {
+        document.getElementById("visitor-count").textContent = "—";
+    });
 </script>
 
 <script
